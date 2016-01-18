@@ -1,12 +1,28 @@
 ## Macros
 
-    component `name`:    # registers a new component type
-      [var block]        # contributes entity fields
-      [destructor]       # optional `destroy` proc to call on `delComponent`
-      [methods]          # contributes entity methods
+    component `name`:                     # registers a new component type
+      [var block]                         # contributes component fields
+      [methods]                           # contributes component methods
 
+    bind_type `name`, [`componentA`, ...] # generates concrete type and helpers
 
-    registerComponents() # generates all concrete types and procs
+## Example
+
+    component Position:
+      var x*, y*: int
+
+    component Icon:
+      var icon*: string
+
+    bind_type Entity, [Position, Icon]
+
+    var e = new(Entity)
+    e.addComponent(CPosition(x: 0, y: 0))
+    e.addComponent(CIcon(icon: "@"))
+
+    echo "$1 at $2, $3" % [e.icon, e.x, e.y]
+
+    echo e.hasComponent(EPosition)
 
 ## Generated Types
 
